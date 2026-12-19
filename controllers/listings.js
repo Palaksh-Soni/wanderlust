@@ -1,7 +1,5 @@
-const { setAccessToken } = require("mapbox-gl/esm");
 const Listing = require("../models/listing.js");
 const geocoding = require("@mapbox/mapbox-sdk/services/geocoding-v6.js");
-const { Query } = require("mongoose");
 const token = process.env.MAP_TOKEN;
 const geoCodingClient = geocoding({ accessToken: token });
 
@@ -77,8 +75,10 @@ module.exports.updateListing = async (req, res) => {
   let { id } = req.params;
 
   let listing = await Listing.findByIdAndUpdate(id, { ...req.body.listing });
-  let url = req.file.path;
-  let filename = req.file.filename;
+  if(req.file){
+    let url = req.file.path;
+    let filename = req.file.filename;
+  }
 
   if (typeof req.file !== undefined) {
     listing.image = { url, filename };
