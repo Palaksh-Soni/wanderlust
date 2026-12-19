@@ -41,6 +41,7 @@ module.exports.createListing = async (req, res, next) => {
 
   let location = newListing.location;
   let country = newListing.country;
+  console.log(process.env.MAP_TOKEN?.slice(0, 3), process.env.MAP_TOKEN?.length);
   let response = await geoCodingClient
     .forwardGeocode({
       query: `${location}, ${country}`,
