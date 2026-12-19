@@ -52,6 +52,7 @@ module.exports.createListing = async (req, res, next) => {
   newListing.image = { url, filename };
   newListing.geometry = response.body.features[0].geometry;
   await newListing.save();
+  console.log("LISTING SAVED SUCCESSFULLY:", newListing._id);
 
   req.flash("success", "New listing created");
   res.redirect("/listings");
