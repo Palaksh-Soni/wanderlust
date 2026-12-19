@@ -3,16 +3,6 @@ const Review = require("./models/reviews.js");
 const { listingSchema, reviewSchema } = require("./schema.js");
 const expressError = require("./utils/expressError.js");
 
-function transformImage(listing) {
-  if (typeof listing.image === "string") {
-    listing.image = {
-      filename: listing.image.split("/").pop(),
-      url: listing.image,
-    };
-  }
-  return listing;
-}
-
 module.exports.isLoggedIn = (req, res, next) => {
   if(!req.isAuthenticated()) {
     req.session.redirectUrl = req.originalUrl;
@@ -41,7 +31,6 @@ module.exports.isOwner = async (req, res, next) => {
 
 
 module.exports.validateListing = function (req, res, next) {
-  req.body.listing = transformImage(req.body.listing);
   let { error } = listingSchema.validate(req.body);
   if (error) {
     let errMsg = error.details.map((el) => el.message).join(",");
